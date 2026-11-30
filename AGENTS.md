@@ -12,7 +12,7 @@ Este arquivo define as regras obrigatórias, a arquitetura técnica, as skills d
 - **Zero JS Desnecessário:** O build em `dist/` deve gerar HTML e CSS 100% estáticos. Interações simples (como FAQ) devem usar elementos nativos do HTML (`<details>` e `<summary>`).
 - **SEO & WhatsApp Preview:** Todas as meta tags de título, descrição e Open Graph (`og:title`, `og:description`, `og:image`) devem ser renderizadas estaticamente no HTML final para garantir preview perfeito ao compartilhar o link no WhatsApp.
 - **Trava de Escopo:** Não criar backend, banco de dados, login, carrinho de compras ou integrações complexas de agenda. Toda conversão principal deve apontar para o WhatsApp oficial do cliente com mensagem pré-preenchida (`https://wa.me/...`).
-
+- **Links de âncora (Single Page):** Nunca usar barra inicial (`href="/#secao"`) em links internos de seção. Usar sempre âncoras relativas (`href="#secao"`) ou prefixadas com `import.meta.env.BASE_URL` para compatibilidade com subpastas no GitHub Pages.
 ---
 
 ## 2. Instalação e Configuração das Skills Obrigatórias
