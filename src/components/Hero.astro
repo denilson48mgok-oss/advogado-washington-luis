@@ -1,0 +1,160 @@
+---
+import cliente from '../data/cliente.json';
+
+const { negocio, hero } = cliente;
+const whatsappUrl = `https://wa.me/${negocio.whatsapp_numero}?text=${encodeURIComponent(negocio.whatsapp_mensagem_padrao)}`;
+---
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <h1>{hero.titulo}</h1>
+      <p class="hero-summary">{hero.resumo}</p>
+      <div class="hero-actions">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+        >
+          {hero.cta_texto}
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero-spec" aria-label="Dados profissionais">
+      <dl class="spec-list">
+        <div class="spec-row">
+          <dt>Comarca</dt>
+          <dd>{negocio.cidade}/{negocio.uf}</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Inscrição</dt>
+          <dd>{negocio.registro_profissional}</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Atuação</dt>
+          <dd>Desde {negocio.desde}</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Contato</dt>
+          <dd>{negocio.telefone_exibicao}</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-5);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .hero-content {
+    max-width: 72ch;
+  }
+
+  .hero-content h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0 0 var(--space-3);
+  }
+
+  .hero-summary {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--color-ink-muted);
+    max-width: 62ch;
+    margin: 0 0 var(--space-4);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.875rem 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-surface);
+    background-color: var(--color-cta);
+    border: 1px solid var(--color-cta);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    background-color: var(--color-cta-hover);
+    border-color: var(--color-cta-hover);
+  }
+
+  .hero-spec {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-accent);
+    padding: var(--space-3);
+  }
+
+  .spec-list {
+    margin: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .spec-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .spec-row dt {
+    font-size: 0.875rem;
+    color: var(--color-ink-muted);
+  }
+
+  .spec-row dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    text-align: right;
+  }
+
+  @media (min-width: 860px) {
+    .hero {
+      padding-block: var(--space-6);
+    }
+
+    .hero-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(260px, 4fr);
+      gap: var(--space-5);
+      align-items: end;
+    }
+  }
+</style>

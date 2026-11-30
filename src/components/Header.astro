@@ -1,0 +1,125 @@
+---
+import cliente from '../data/cliente.json';
+
+const { negocio } = cliente;
+const whatsappUrl = `https://wa.me/${negocio.whatsapp_numero}?text=${encodeURIComponent(negocio.whatsapp_mensagem_padrao)}`;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <a href="/" class="brand-name">{negocio.nome}</a>
+      <span class="brand-reg">{negocio.registro_profissional}</span>
+    </div>
+
+    <nav class="site-nav" aria-label="Navegação principal">
+      <a href="/#correspondencia">Correspondência</a>
+      <a href="/#areas">Áreas</a>
+      <a href="/#duvidas">Dúvidas</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+
+    <a
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="header-cta"
+    >
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
+    padding-block: var(--space-2);
+  }
+
+  .brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem var(--space-2);
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-reg {
+    font-size: 0.875rem;
+    color: var(--color-ink-muted);
+    white-space: nowrap;
+  }
+
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .site-nav a {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    text-decoration: none;
+    padding-block: 0.25rem;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .site-nav a:hover,
+  .site-nav a:focus-visible {
+    color: var(--color-cta);
+    border-bottom-color: var(--color-cta);
+  }
+
+  .header-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-cta);
+    background-color: transparent;
+    border: 1px solid var(--color-cta);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .header-cta:hover,
+  .header-cta:focus-visible {
+    background-color: var(--color-cta);
+    color: var(--color-surface);
+  }
+
+  @media (max-width: 720px) {
+    .site-nav {
+      order: 3;
+      width: 100%;
+      padding-top: var(--space-1);
+      border-top: 1px solid var(--color-border);
+      gap: var(--space-1) var(--space-2);
+    }
+  }
+</style>

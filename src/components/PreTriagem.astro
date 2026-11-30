@@ -1,0 +1,188 @@
+---
+import cliente from '../data/cliente.json';
+
+const { negocio, pre_triagem } = cliente;
+const fallbackUrl = `https://wa.me/${negocio.whatsapp_numero}?text=${encodeURIComponent(negocio.whatsapp_mensagem_padrao)}`;
+---
+
+<section class="pre-triagem" id="contato">
+  <div class="container pre-triagem-grid">
+    <div class="pre-triagem-intro">
+      <h2>{pre_triagem.titulo}</h2>
+      <p>{pre_triagem.descricao}</p>
+    </div>
+
+    <div class="pre-triagem-box">
+      <form id="pre-triagem-form" data-wa={negocio.whatsapp_numero}>
+        <div class="field">
+          <label for="pt-area">Área de interesse</label>
+          <select id="pt-area" name="area">
+            {pre_triagem.areas.map((area) => (
+              <option value={area}>{area}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="pt-modalidade">Modalidade de atendimento</label>
+          <select id="pt-modalidade" name="modalidade">
+            {pre_triagem.modalidades.map((modalidade) => (
+              <option value={modalidade}>{modalidade}</option>
+            ))}
+          </select>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          Iniciar atendimento no WhatsApp
+        </button>
+      </form>
+
+      <p class="fallback-link">
+        Prefere contato direto?{' '}
+        <a href={fallbackUrl} target="_blank" rel="noopener noreferrer">
+          Abrir WhatsApp ({negocio.telefone_exibicao})
+        </a>
+      </p>
+      <noscript>
+        <p class="fallback-link">
+          <a href={fallbackUrl} target="_blank" rel="noopener noreferrer">
+            Clique aqui para iniciar o atendimento pelo WhatsApp.
+          </a>
+        </p>
+      </noscript>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('pre-triagem-form');
+  if (form) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const wa = form.dataset.wa;
+      const areaEl = document.getElementById('pt-area');
+      const modEl = document.getElementById('pt-modalidade');
+      const area = areaEl && 'value' in areaEl ? areaEl.value : '';
+      const modalidade = modEl && 'value' in modEl ? modEl.value : '';
+      if (!wa) return;
+      const msg = `Olá, Dr. Washington. Gostaria de informações sobre: ${area} — Modalidade: ${modalidade}.`;
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    });
+  }
+</script>
+
+<style>
+  .pre-triagem {
+    background-color: var(--color-surface-alt);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-5);
+  }
+
+  .pre-triagem-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .pre-triagem-intro {
+    max-width: 58ch;
+  }
+
+  .pre-triagem-intro h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-ink);
+    margin: 0 0 var(--space-2);
+  }
+
+  .pre-triagem-intro p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--color-ink-muted);
+  }
+
+  .pre-triagem-box {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: var(--space-3);
+  }
+
+  form {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  select {
+    width: 100%;
+    padding: 0.75rem 0.875rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .btn-submit {
+    margin-top: var(--space-1);
+    width: 100%;
+    padding: 0.875rem 1.25rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-surface);
+    background-color: var(--color-cta);
+    border: 1px solid var(--color-cta);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-submit:hover,
+  .btn-submit:focus-visible {
+    background-color: var(--color-cta-hover);
+    border-color: var(--color-cta-hover);
+  }
+
+  .fallback-link {
+    margin: var(--space-2) 0 0;
+    font-size: 0.875rem;
+    color: var(--color-ink-muted);
+  }
+
+  .fallback-link a {
+    color: var(--color-cta);
+    font-weight: 500;
+  }
+
+  @media (min-width: 860px) {
+    .pre-triagem {
+      padding-block: var(--space-6);
+    }
+
+    .pre-triagem-grid {
+      grid-template-columns: 5fr 6fr;
+      gap: var(--space-5);
+    }
+
+    .pre-triagem-box {
+      padding: var(--space-4);
+    }
+  }
+</style>

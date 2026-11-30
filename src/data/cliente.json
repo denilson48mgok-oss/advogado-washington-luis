@@ -1,0 +1,126 @@
+{
+  "negocio": {
+    "nome": "Washington Luis de Oliveira",
+    "subtitulo": "Advogado e Correspondente Jurídico em Perdizes/MG",
+    "nicho": "advocacia",
+    "registro_profissional": "OAB/MG 187.278",
+    "cnpj": "",
+    "desde": 2013,
+    "cidade": "Perdizes",
+    "uf": "MG",
+    "cidades_atendidas": ["Perdizes/MG"],
+    "endereco": "Perdizes/MG — Atendimento presencial mediante agendamento",
+    "horario": "Segunda a Sexta, das 08h às 18h",
+    "telefone_exibicao": "(34) 99165-8655",
+    "whatsapp_numero": "5534991658655",
+    "whatsapp_mensagem_padrao": "Olá, Dr. Washington. Gostaria de verificar disponibilidade para atendimento ou diligência em Perdizes/MG."
+  },
+  "seo": {
+    "titulo": "Washington Luis de Oliveira | Advogado e Correspondente em Perdizes/MG (OAB/MG 187.278)",
+    "descricao": "Atuação em diligências judiciais e extrajudiciais em Perdizes/MG desde 2013. Audiências, protocolos, cartórios e assessoria em Direito Cível, Penal, Trabalhista, Tributário, Consumidor e Ambiental.",
+    "url_site": "https://washingtonluis.adv.br",
+    "og_image": "/og-cover.svg"
+  },
+  "hero": {
+    "titulo": "Correspondência jurídica e atuação advocatícia em Perdizes/MG",
+    "resumo": "Atuando em diligências judiciais e extrajudiciais desde 2013. Comprometimento, pontualidade processual e agilidade no apoio a escritórios, departamentos jurídicos e demandas locais.",
+    "cta_texto": "Solicitar diligência ou atendimento via WhatsApp"
+  },
+  "autoridade": [
+    { "valor": "Desde 2013", "rotulo": "Atuação contínua na comarca" },
+    { "valor": "OAB/MG 187.278", "rotulo": "Inscrição regular na Ordem" },
+    { "valor": "Perdizes/MG", "rotulo": "Presença local em fórum e órgãos públicos" },
+    { "valor": "Judicial e Extrajudicial", "rotulo": "Diligências, audiências e assessoria" }
+  ],
+  "sobre": {
+    "titulo": "Atuação local com rigor técnico e agilidade processual",
+    "paragrafos": [
+      "Washington Luis de Oliveira (OAB/MG 187.278) atua desde 2013 em Perdizes/MG, prestando suporte direto em diligências judiciais e extrajudiciais para escritórios de advocacia e empresas de todo o país, além de atendimento jurídico nas principais áreas do Direito.",
+      "O conhecimento prático da rotina forense local, cartórios e repartições municipais de Perdizes permite cumprir prazos e atos presenciais com comunicação clara e envio organizado de comprovantes e peças."
+    ]
+  },
+  "servicos_correspondencia": {
+    "titulo": "Diligências e Correspondência Jurídica em Perdizes/MG",
+    "descricao": "Apoio operacional e representação técnica na comarca para escritórios parceiros e departamentos jurídicos.",
+    "itens": [
+      {
+        "titulo": "Audiências",
+        "descricao": "Atuação como advogado e/ou preposto em audiências cíveis, trabalhistas, criminais e juizados especiais na comarca de Perdizes/MG."
+      },
+      {
+        "titulo": "Cartórios e Prefeitura",
+        "descricao": "Diligências extrajudiciais junto a tabelionatos, registros de imóveis, registro civil e órgãos da administração municipal de Perdizes."
+      },
+      {
+        "titulo": "Cópias, Protocolos e Diligências Forenses",
+        "descricao": "Digitalização integral ou parcial de autos físicos, protocolo de petições, retirada de alvarás, certidões e acompanhamento de despachos."
+      }
+    ]
+  },
+  "servicos": [
+    {
+      "titulo": "Direito Cível",
+      "descricao": "Obrigações, contratos, responsabilidade civil, posse, propriedade e demandas patrimoniais na esfera judicial e extrajudicial."
+    },
+    {
+      "titulo": "Direito Penal",
+      "descricao": "Acompanhamento técnico em procedimentos investigatórios, audiências de custódia, instrução e defesa criminal."
+    },
+    {
+      "titulo": "Direito Trabalhista",
+      "descricao": "Consultoria preventiva, atuação em reclamações trabalhistas e representação em audiências na Justiça do Trabalho."
+    },
+    {
+      "titulo": "Direito Tributário",
+      "descricao": "Questões fiscais municipais, estaduais e federais, execuções fiscais e requerimentos administrativos junto a órgãos fazendários."
+    },
+    {
+      "titulo": "Direito do Consumidor",
+      "descricao": "Orientação e atuação em conflitos de relações de consumo, práticas abusivas, contratos e reparação de danos."
+    },
+    {
+      "titulo": "Direito Ambiental",
+      "descricao": "Assessoria jurídica em autos de infração, regularização documental e demandas ambientais administrativas ou judiciais."
+    }
+  ],
+  "pre_triagem": {
+    "titulo": "Encaminhar solicitação pelo WhatsApp",
+    "descricao": "Selecione o tipo de demanda e a modalidade desejada para iniciar o contato com as informações básicas organizadas (sem envio ou armazenamento de dados em servidor).",
+    "areas": [
+      "Diligência / Audiência (Correspondência em Perdizes/MG)",
+      "Diligência em Cartório ou Prefeitura (Perdizes/MG)",
+      "Cópias de Processos / Protocolo de Petições",
+      "Direito Cível",
+      "Direito Penal",
+      "Direito Trabalhista",
+      "Direito Tributário",
+      "Direito do Consumidor",
+      "Direito Ambiental"
+    ],
+    "modalidades": [
+      "Diligência / Ato local em Perdizes/MG",
+      "Atendimento Online",
+      "Atendimento Presencial (mediante agendamento)"
+    ]
+  },
+  "convenios": [],
+  "depoimentos": [],
+  "faq": [
+    {
+      "pergunta": "Como funciona a contratação de diligências e audiências em Perdizes/MG?",
+      "resposta": "O escritório solicitante entra em contato via WhatsApp informando o ato necessário (audiência, cópia, protocolo ou diligência em cartório/prefeitura), data e comarca. Após confirmação de disponibilidade, são alinhados o envio de substabelecimento/documentos e o prazo de entrega do relatório ou comprovante."
+    },
+    {
+      "pergunta": "Quais órgãos são atendidos em Perdizes/MG?",
+      "resposta": "O atendimento abrange o Fórum da Comarca de Perdizes/MG, Juizados, Cartórios Extrajudiciais (Notas, Registro de Imóveis, Registro Civil, Protesto), Prefeitura Municipal e demais repartições locais."
+    },
+    {
+      "pergunta": "É possível agendar atendimento jurídico presencial ou online?",
+      "resposta": "Sim. Tanto escritórios parceiros quanto clientes locais podem solicitar atendimento online ou presencial em Perdizes/MG mediante agendamento prévio pelo WhatsApp (34) 99165-8655."
+    },
+    {
+      "pergunta": "Quais áreas do Direito são atendidas?",
+      "resposta": "A atuação contempla diligências e demandas nas áreas de Direito Cível, Direito Penal, Direito Trabalhista, Direito Tributário, Direito do Consumidor e Direito Ambiental."
+    }
+  ]
+}

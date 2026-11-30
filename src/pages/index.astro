@@ -1,0 +1,79 @@
+---
+import '../styles/reset.css';
+import '../styles/tokens.css';
+import cliente from '../data/cliente.json';
+import toggles from '../data/toggles.json';
+
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Autoridade from '../components/Autoridade.astro';
+import Sobre from '../components/Sobre.astro';
+import Servicos from '../components/Servicos.astro';
+import Convenios from '../components/Convenios.astro';
+import Depoimentos from '../components/Depoimentos.astro';
+import PreTriagem from '../components/PreTriagem.astro';
+import Faq from '../components/Faq.astro';
+import Mapa from '../components/Mapa.astro';
+import Footer from '../components/Footer.astro';
+
+const ogImageUrl = new URL(cliente.seo.og_image, cliente.seo.url_site).toString();
+
+const schemaOrg = {
+  '@context': 'https://schema.org',
+  '@type': 'LegalService',
+  name: cliente.negocio.nome,
+  description: cliente.seo.descricao,
+  url: cliente.seo.url_site,
+  telephone: `+${cliente.negocio.whatsapp_numero}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: cliente.negocio.cidade,
+    addressRegion: cliente.negocio.uf,
+    addressCountry: 'BR',
+  },
+  openingHours: 'Mo-Fr 08:00-18:00',
+  areaServed: cliente.negocio.cidades_atendidas,
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{cliente.seo.titulo}</title>
+    <meta name="description" content={cliente.seo.descricao} />
+    <link rel="canonical" href={cliente.seo.url_site} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={cliente.seo.titulo} />
+    <meta property="og:description" content={cliente.seo.descricao} />
+    <meta property="og:url" content={cliente.seo.url_site} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <Hero />
+      {toggles.barra_autoridade && <Autoridade />}
+      {toggles.sobre && <Sobre />}
+      {toggles.servicos && <Servicos />}
+      {toggles.convenios && <Convenios />}
+      {toggles.depoimentos && <Depoimentos />}
+      {toggles.pre_triagem_whatsapp && <PreTriagem />}
+      {toggles.faq && <Faq />}
+      {toggles.mapa && <Mapa />}
+    </main>
+    <Footer />
+  </body>
+</html>

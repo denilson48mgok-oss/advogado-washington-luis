@@ -1,0 +1,89 @@
+---
+import cliente from '../data/cliente.json';
+
+const { negocio } = cliente;
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${negocio.endereco}, ${negocio.cidade} - ${negocio.uf}`)}`;
+---
+
+<section class="mapa-section" id="localizacao">
+  <div class="container mapa-grid">
+    <div>
+      <h2>Localização e Atendimento</h2>
+      <p class="mapa-cidades">
+        Atendimento presencial e correspondência jurídica em {negocio.cidades_atendidas}.
+      </p>
+    </div>
+
+    <div class="mapa-card">
+      <p class="mapa-endereco">{negocio.endereco} — {negocio.cidade}/{negocio.uf}</p>
+      <p class="mapa-horario">{negocio.horario}</p>
+      <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="mapa-link">
+        Abrir endereço no mapa
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mapa-section {
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .mapa-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .mapa-section h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin: 0 0 var(--space-2);
+  }
+
+  .mapa-cidades {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--color-ink-muted);
+    max-width: 55ch;
+  }
+
+  .mapa-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: var(--space-3);
+  }
+
+  .mapa-endereco {
+    margin: 0 0 var(--space-1);
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .mapa-horario {
+    margin: 0 0 var(--space-2);
+    font-size: 0.9375rem;
+    color: var(--color-ink-muted);
+  }
+
+  .mapa-link {
+    display: inline-block;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-cta);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (min-width: 860px) {
+    .mapa-grid {
+      grid-template-columns: 5fr 6fr;
+      gap: var(--space-5);
+      align-items: center;
+    }
+  }
+</style>

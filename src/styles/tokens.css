@@ -1,0 +1,102 @@
+:root {
+  color-scheme: dark;
+
+  /* Paleta Grafite/Ônix profundo + Ouro fosco (WCAG AA/AAA) */
+  --color-bg: #111315;
+  --color-surface: #181B1F;
+  --color-surface-alt: #0D0F12;
+  --color-ink: #ECE8DF;
+  --color-ink-muted: #A6A29A;
+  --color-accent: #B8965A;
+  --color-cta: #C8A76B;
+  --color-cta-hover: #D6B87E;
+  --color-border: #2C3138;
+
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --container-max: 1100px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  --radius-sm: 0px;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.25rem;
+  --space-5: 3.5rem;
+  --space-6: 5rem;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "kern" 1, "liga" 1;
+  font-optical-sizing: auto;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: rgba(200, 167, 107, 0.28);
+  color: var(--color-ink);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  padding: 0.1em 0.35em;
+}
+
+/* Rebinding local: Footer.astro usa tokens invertidos (ink=fundo, bg=texto, border=secundário) */
+.site-footer {
+  --color-ink: #0A0B0D;
+  --color-bg: #ECE8DF;
+  --color-border: #A6A29A;
+  --color-ink-muted: #262A30;
+  --color-surface: #C8A76B;
+}
+
+/* Acabamento editorial contido apenas em controles interativos */
+select {
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+select:hover {
+  border-color: var(--color-accent);
+}
+
+select:focus-visible {
+  border-color: var(--color-cta);
+}
+
+summary {
+  transition: color 0.15s ease;
+}
+
+summary:hover {
+  color: var(--color-cta);
+}
+
+.btn-primary:active,
+.btn-submit:active,
+.header-cta:active {
+  transform: translateY(1px);
+}

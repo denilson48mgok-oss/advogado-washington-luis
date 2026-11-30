@@ -1,0 +1,130 @@
+---
+import cliente from '../data/cliente.json';
+
+const { servicos_correspondencia, servicos } = cliente;
+---
+
+<section class="servicos-section" id="correspondencia">
+  <div class="container">
+    <div class="section-header">
+      <h2>{servicos_correspondencia.titulo}</h2>
+      <p class="section-desc">{servicos_correspondencia.descricao}</p>
+    </div>
+
+    <div class="corresp-grid">
+      {servicos_correspondencia.itens.map((item) => (
+        <article class="corresp-card">
+          <h3>{item.titulo}</h3>
+          <p>{item.descricao}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="areas-section" id="areas">
+  <div class="container">
+    <div class="section-header">
+      <h2>Áreas de Atuação</h2>
+    </div>
+
+    <div class="areas-grid">
+      {servicos.map((item) => (
+        <article class="area-card">
+          <h3>{item.titulo}</h3>
+          <p>{item.descricao}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .servicos-section,
+  .areas-section {
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .section-header {
+    max-width: 68ch;
+    margin-bottom: var(--space-4);
+  }
+
+  .section-header h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  .section-desc {
+    margin: var(--space-2) 0 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--color-ink-muted);
+  }
+
+  .corresp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .corresp-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-accent);
+    padding: var(--space-3);
+  }
+
+  .corresp-card h3,
+  .area-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-ink);
+    margin: 0 0 var(--space-1);
+  }
+
+  .corresp-card p,
+  .area-card p {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-ink-muted);
+  }
+
+  .areas-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .area-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: var(--space-3);
+  }
+
+  @media (min-width: 640px) {
+    .areas-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .servicos-section,
+    .areas-section {
+      padding-block: var(--space-6);
+    }
+
+    .corresp-grid,
+    .areas-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,10 @@
+{
+  "barra_autoridade": true,
+  "sobre": true,
+  "servicos": true,
+  "convenios": false,
+  "depoimentos": false,
+  "pre_triagem_whatsapp": true,
+  "faq": true,
+  "mapa": false
+}
